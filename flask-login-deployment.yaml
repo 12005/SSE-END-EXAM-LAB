@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-login-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-login
+  template:
+    metadata:
+      labels:
+        app: flask-login
+    spec:
+      containers:
+      - name: flask-login
+        image: flask-login-app
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
